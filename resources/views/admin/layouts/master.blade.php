@@ -6,7 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
    
-    {{-- ĐƯỜNG DẪN CSS ĐÚNG (TỪ THƯ MỤC ADMIN) --}}
+    {{-- =============================================== --}}
+    {{-- ĐÃ SỬA: TRẢ VỀ ĐƯỜNG DẪN CSS GỐC CỦA BẠN --}}
+    {{-- =============================================== --}}
     <link rel="stylesheet" href="{{ asset('style.css') }}">
    
     <title>Admin GalaxyShop</title>
@@ -19,40 +21,23 @@
         </a>
         <ul class="side-menu top">
             <li class="{{ Request::is('admin') ? 'active' : '' }}">
-                <a href="{{ route('admin.dashboard') }}">
-                    <i class='bx bxs-dashboard' ></i>
-                    <span class="text">Dashboard</span>
-                </a>
+                <a href="{{ route('admin.dashboard') }}"><i class='bx bxs-dashboard' ></i><span class="text">Dashboard</span></a>
             </li>
             <li class="{{ Request::is('admin/products*') ? 'active' : '' }}">
-                <a href="{{ route('admin.products.index') }}">
-                    <i class='bx bxs-shopping-bag-alt' ></i>
-                    <span class="text">Sản phẩm</span>
-                </a>
+                <a href="{{ route('admin.products.index') }}"><i class='bx bxs-shopping-bag-alt' ></i><span class="text">Sản phẩm</span></a>
             </li>
+            {{-- ĐÃ SỬA LỖI &NBSP; CHO ĐƠN HÀNG --}}
             <li class="{{ Request::is('admin/orders*') ? 'active' : '' }}">
-                <a href="{{ route('admin.orders.index') }}">
-                    <i class='bx bxs-cart-alt'></i>
-                    <span class="text">Đơn hàng</span>
-                </a>
+                <a href="{{ route('admin.orders.index') }}"><i class='bx bxs-cart-alt'></i><span class="text">Đơn hàng</span></a>
             </li>
         </ul>
         <ul class="side-menu">
             <li>
-                <a href="#">
-                    <i class='bx bxs-cog' ></i>
-                    <span class="text">Settings</span>
-                </a>
+                <a href="#"><i class='bx bxs-cog' ></i><span class="text">Settings</span></a>
             </li>
             <li>
-                <a href="{{ route('logout') }}" class="logout"
-                   onclick="event.preventDefault(); document.getElementById('logout-form-admin').submit();">
-                    <i class='bx bxs-log-out-circle' ></i>
-                    <span class="text">Logout</span>
-                </a>
-                <form id="logout-form-admin" action="{{ route('logout') }}" method="POST" style="display: none;">
-                    @csrf
-                </form>
+                <a href="{{ route('logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form-admin').submit();"><i class='bx bxs-log-out-circle' ></i><span class="text">Logout</span></a>
+                <form id="logout-form-admin" action="{{ route('logout') }}" method="POST" style="display: none;">@csrf</form>
             </li>
         </ul>
     </section>
@@ -70,8 +55,8 @@
             <input type="checkbox" id="switch-mode" hidden>
             <label for="switch-mode" class="switch-mode"></label>
 
-            {{-- Đã thêm Menu Dropdown User mới --}}
-            <div class="profile-dropdown">
+            {{-- Đã thêm Menu Dropdown User mới --}}
+            <div class="profile-dropdown">
             <a href="#" class="profile" style="font-size: 24px;">
                 <i class='bx bxs-user-circle'></i>
             </a>
@@ -81,7 +66,7 @@
                         <strong>{{ Auth::user()->name }}</strong>
                         <small>{{ Auth::user()->email }}</small>
                     </div>
-                    <hr>  {{-- ĐÃ THÊM LẠI GẠCH NGANG DƯỚI USER INFO --}}
+                    <hr>
                 @endauth
                 <a href="{{ route('home') }}" target="_blank">
                     <i class='bx bxs-home'></i>

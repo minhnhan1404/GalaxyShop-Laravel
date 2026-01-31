@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\AdminproductController;
 use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\PayPalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -78,3 +79,6 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('order.place');
 Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+
+Route::post('/paypal/create-order', [PayPalController::class, 'createOrder'])->name('paypal.create');
+Route::post('/paypal/capture-order', [PayPalController::class, 'captureOrder'])->name('paypal.capture');
